@@ -2,7 +2,9 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "date"
 require "json"
+require "uri"
 require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
@@ -297,14 +299,12 @@ def publications(lang, selected, pubmed, projects)
     "ja" => {
       articles: "論文",
       recent: "PubMedから取得した最新論文",
-      note: "PubMedデータ更新日",
       pubmed: "PubMed検索を開く",
       researchmap: "researchmapを開く"
     },
     "en" => {
       articles: "Articles",
       recent: "Recent Publications from PubMed",
-      note: "PubMed data updated",
       pubmed: "Open PubMed Search",
       researchmap: "Open researchmap"
     }
@@ -317,14 +317,23 @@ def publications(lang, selected, pubmed, projects)
   append_publication_section(lines, section_by_key(selected, "co_first_author"), lang)
   lines << "### #{labels[:recent]} {#recent-publications}"
   lines << ""
-  lines << "<div class=\"data-note\">#{labels[:note]}: #{pubmed["updated_at"]} / #{pubmed["count"]} records found</div>"
+  recent = pubmed.fetch("items").first(5)
+  date = Date.iso8601(pubmed.fetch("updated_at"))
+  total = pubmed.fetch("count")
+  note = if lang == "ja"
+    "#{date.year}年#{date.month}月#{date.day}日時点の著者名検索#{total}件のうち、最近の#{recent.size}件を掲載しています。"
+  else
+    "The author-name search returned #{total} records on #{date.strftime('%B %-d, %Y')}. Showing #{recent.size}, newest publication date first."
+  end
+  lines << "<div class=\"data-note\">#{html_escape(note)}</div>"
   lines << ""
   lines << "::: {.pub-list}"
-  pubmed["items"].first(5).each { |item| lines.concat publication_card(item, lang, "recent-pub") }
+  recent.each { |item| lines.concat publication_card(item, lang, "recent-pub") }
   lines << ":::"
   lines << ""
   lines << "::: {.link-row}"
-  lines << text_link(labels[:pubmed], "https://pubmed.ncbi.nlm.nih.gov/?term=%22Sato%2C%20Shuntaro%22%5BFull%20Author%20Name%5D")
+  query = URI.encode_www_form(term: pubmed.fetch("query"), sort: "date")
+  lines << text_link(labels[:pubmed], "https://pubmed.ncbi.nlm.nih.gov/?#{query}")
   lines << text_link(labels[:researchmap], "https://researchmap.jp/shuntarosato")
   lines << ":::"
   lines << ""
@@ -395,13 +404,19 @@ def seminars(data)
   data.fetch("sections").each do |section|
     lines.concat ["## #{section.fetch('title')} {##{section.fetch('id')}}", '', section.fetch("description"), '']
     section.fetch("items").each do |item|
-      lines.concat ['::: {.seminar-entry}', "### #{item.fetch('title')}", '', item.fetch("description"), '', '<dl class="seminar-facts">']
-      {"audience" => "対象者", "level" => "レベル", "duration" => "想定時間", "outcomes" => "参加者が学べること"}.each do |key, label|
-        value = item[key]
-        value = key == "outcomes" ? "内容はご相談のうえ決定します。" : "ご相談ください" if blank?(value)
-        lines << "<div><dt>#{label}</dt><dd>#{html_escape(value)}</dd></div>"
+      lines.concat ['::: {.seminar-entry}', "### #{item.fetch('title')}", '', item.fetch("description"), '']
+      labels = {"audience" => "対象者", "level" => "レベル", "duration" => "想定時間", "outcomes" => "参加者が学べること"}
+      facts = labels.reject { |key, _| blank?(item[key]) }
+      unless facts.empty?
+        lines << '<dl class="seminar-facts">'
+        facts.each do |key, label|
+          lines << "<div><dt>#{label}</dt><dd>#{html_escape(item[key])}</dd></div>"
+        end
+        lines << '</dl>'
       end
-      lines << '</dl>'
+      unless blank?(item["slides_url"])
+        lines.concat ['', text_link("講義スライドを見る", item["slides_url"]), '']
+      end
       if data["show_sources"] && item["source"]
         lines.concat ['', "<p class=\"seminar-source\"><a href=\"#{html_escape(item['source']['url'])}\">#{html_escape(item['source']['label'])}</a></p>"]
       end

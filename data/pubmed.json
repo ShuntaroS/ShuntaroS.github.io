@@ -1,20 +1,33 @@
 {
   "query": "\"Sato, Shuntaro\"[Full Author Name]",
-  "updated_at": "2026-09-13",
-  "count": 178,
+  "updated_at": "2026-12-09",
+  "count": 181,
   "items": [
     {
       "pmid": "42699223",
       "pmcid": "PMC13542827",
       "doi": "10.1002/deo2.70421",
       "title": "Respiratory Support With Nasal High Flow Reduces Opioid Requirements During Endoscopic Retrograde Cholangiopancreatography",
-      "authors": "Mori T, Ayuse T, Sato S, Ichinomia T, Yano R, Shimakura A, Nakao Y, Takahashi K, et al.",
+      "authors": "Mori T, Ayuse T, Sato S, Ichinomiya T, Yano R, Shimakura A, Nakao Y, Takahashi K, et al.",
       "journal": "DEN open",
       "source": "DEN Open",
       "year": "2026",
       "pubdate": "2027 Apr",
       "citation": "DEN Open. 2026. 7(1). e70421.",
       "sortpubdate": "2026/09/04 00:00"
+    },
+    {
+      "pmid": "43145094",
+      "pmcid": "",
+      "doi": "10.1007/s00540-026-03943-1",
+      "title": "Correction: A novel stimulating electrode attachment method designed to maintain electromyography-based neuromuscular monitoring detectability during laparoscopic surgery: a single-center randomized, double-blind, controlled pilot study",
+      "authors": "Kaneko S, Makino M, Kawazoe Y, Sato S, Iwamizu A, Narimatsu R, Yamaguchi H, Miyagawa K, et al.",
+      "journal": "Journal of anesthesia",
+      "source": "J Anesth",
+      "year": "2026",
+      "pubdate": "2026 Dec 6",
+      "citation": "J Anesth. 2026.",
+      "sortpubdate": "2026/12/06 00:00"
     },
     {
       "pmid": "42578996",
@@ -25,9 +38,22 @@
       "journal": "Intensive care medicine",
       "source": "Intensive Care Med",
       "year": "2026",
-      "pubdate": "2026 Aug 11",
-      "citation": "Intensive Care Med. 2026.",
-      "sortpubdate": "2026/08/11 00:00"
+      "pubdate": "2026 Oct",
+      "citation": "Intensive Care Med. 2026. 52(10). 2085-2095.",
+      "sortpubdate": "2026/10/01 00:00"
+    },
+    {
+      "pmid": "43079341",
+      "pmcid": "PMC13794451",
+      "doi": "10.1186/s12885-026-16859-6",
+      "title": "Exercise and Cardiorespiratory fitness Improvement through supervised TraINinG in patients undergoing surgery for Upper GastroIntestinal cancer (EXCITING-UGI): study protocol for a randomized controlled trial",
+      "authors": "Fukushima T, Yamasaki M, Yamamoto N, Ochi E, Sato S, Yamada Y, Murai N, Koda H, et al.",
+      "journal": "BMC cancer",
+      "source": "BMC Cancer",
+      "year": "2026",
+      "pubdate": "2026 Aug 31",
+      "citation": "BMC Cancer. 2026. 26(1).",
+      "sortpubdate": "2026/08/31 00:00"
     },
     {
       "pmid": "42380033",
@@ -119,45 +145,6 @@
       "pubdate": "2026 May 17",
       "citation": "Drug Discov Ther. 2026. 20(2). 175-189.",
       "sortpubdate": "2026/05/17 00:00"
-    },
-    {
-      "pmid": "41276174",
-      "pmcid": "",
-      "doi": "10.1016/j.clnesp.2025.11.145",
-      "title": "Total energy expenditure and physical activity levels in functionally independent and limited older adults: A cross-sectional comparative study",
-      "authors": "Tomiga-Takae R, Sonoda Y, Yasukata J, Kose Y, Tomiga Y, Yamamoto T, Yoshimura E, Yamada Y, et al.",
-      "journal": "Clinical nutrition ESPEN",
-      "source": "Clin Nutr ESPEN",
-      "year": "2026",
-      "pubdate": "2026 Apr",
-      "citation": "Clin Nutr ESPEN. 2026. 72. 102825.",
-      "sortpubdate": "2026/04/01 00:00"
-    },
-    {
-      "pmid": "41692469",
-      "pmcid": "",
-      "doi": "10.5582/ddt.2025.01128",
-      "title": "Analgesic effects of Goreisan in patients with glossodynia: A preliminary exploratory study",
-      "authors": "Ayuse T, Sato S, Okayasu I, Tachi-Yoshida M, Sato J, Saisu H, Yamazaki Y, Imura H",
-      "journal": "Drug discoveries & therapeutics",
-      "source": "Drug Discov Ther",
-      "year": "2026",
-      "pubdate": "2026 Mar 4",
-      "citation": "Drug Discov Ther. 2026. 20(1). 80-84.",
-      "sortpubdate": "2026/03/04 00:00"
-    },
-    {
-      "pmid": "41512504",
-      "pmcid": "",
-      "doi": "10.1016/j.vaccine.2026.128209",
-      "title": "Active vaccine safety monitoring system using health insurance claims data in Japan: The Vaccine Effectiveness, Networking, and Universal Safety (VENUS) study",
-      "authors": "Katsuta T, Sato S, Kawazoe Y, Fukuda H",
-      "journal": "Vaccine",
-      "source": "Vaccine",
-      "year": "2026",
-      "pubdate": "2026 Feb 27",
-      "citation": "Vaccine. 2026. 74. 128209.",
-      "sortpubdate": "2026/02/27 00:00"
     }
   ]
 }

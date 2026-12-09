@@ -107,13 +107,13 @@ Horie N, Sato S, Kaminogo M, Morofuji Y, Izumo T, Anda T, Matsuo T
 
 ### Recent Publications from PubMed {#recent-publications}
 
-<div class="data-note">PubMed data updated: 2026-09-13 / 178 records found</div>
+<div class="data-note">The author-name search returned 181 records on December 9, 2026. Showing 5, newest publication date first.</div>
 
 ::: {.pub-list}
 ::: {#recent-pub-42699223 .pub-item}
 <div class="item-title">Respiratory Support With Nasal High Flow Reduces Opioid Requirements During Endoscopic Retrograde Cholangiopancreatography</div>
 
-Mori T, Ayuse T, Sato S, Ichinomia T, Yano R, Shimakura A, Nakao Y, Takahashi K, et al.
+Mori T, Ayuse T, Sato S, Ichinomiya T, Yano R, Shimakura A, Nakao Y, Takahashi K, et al.
 
 <div class="pub-meta">DEN Open. 2026. 7(1). e70421.</div>
 
@@ -122,16 +122,40 @@ Mori T, Ayuse T, Sato S, Ichinomia T, Yano R, Shimakura A, Nakao Y, Takahashi K,
 [DOI](https://doi.org/10.1002/deo2.70421)
 :::
 :::
+::: {#recent-pub-43145094 .pub-item}
+<div class="item-title">Correction: A novel stimulating electrode attachment method designed to maintain electromyography-based neuromuscular monitoring detectability during laparoscopic surgery: a single-center randomized, double-blind, controlled pilot study</div>
+
+Kaneko S, Makino M, Kawazoe Y, Sato S, Iwamizu A, Narimatsu R, Yamaguchi H, Miyagawa K, et al.
+
+<div class="pub-meta">J Anesth. 2026.</div>
+
+::: {.pub-actions}
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/43145094/)
+[DOI](https://doi.org/10.1007/s00540-026-03943-1)
+:::
+:::
 ::: {#recent-pub-42578996 .pub-item}
 <div class="item-title">Ultra-early versus early adjunctive vasopressin initiation after norepinephrine escalation in septic shock: a target trial emulation</div>
 
 Nakashima T, Ichinomiya T, Nakajima M, Shinozaki T, Shibata J, Goto T, Sato S, Hara T
 
-<div class="pub-meta">Intensive Care Med. 2026.</div>
+<div class="pub-meta">Intensive Care Med. 2026. 52(10). 2085-2095.</div>
 
 ::: {.pub-actions}
 [PubMed](https://pubmed.ncbi.nlm.nih.gov/42578996/)
 [DOI](https://doi.org/10.1007/s00134-026-08575-3)
+:::
+:::
+::: {#recent-pub-43079341 .pub-item}
+<div class="item-title">Exercise and Cardiorespiratory fitness Improvement through supervised TraINinG in patients undergoing surgery for Upper GastroIntestinal cancer (EXCITING-UGI): study protocol for a randomized controlled trial</div>
+
+Fukushima T, Yamasaki M, Yamamoto N, Ochi E, Sato S, Yamada Y, Murai N, Koda H, et al.
+
+<div class="pub-meta">BMC Cancer. 2026. 26(1).</div>
+
+::: {.pub-actions}
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/43079341/)
+[DOI](https://doi.org/10.1186/s12885-026-16859-6)
 :::
 :::
 ::: {#recent-pub-42380033 .pub-item}
@@ -146,34 +170,10 @@ Nagura H, Oikawa M, Hanada M, Yano Y, Watanabe T, Tanaka Y, Takeuchi R, Sato S, 
 [DOI](https://doi.org/10.4037/ajcc2026710)
 :::
 :::
-::: {#recent-pub-42315267 .pub-item}
-<div class="item-title">AMI-SSS01 portable phonocardiographic examination with AI-assisted assessment for detecting heart failure exacerbations in home-based medical care in Japanese primary care clinics: a study protocol for a randomised controlled feasibility trial</div>
-
-Hamada K, Miyata J, Nakayama F, Tanigawa K, Honda H, Uehara H, Masuda S, Kaneko M, et al.
-
-<div class="pub-meta">BMJ Open. 2026. 16(6). e117953.</div>
-
-::: {.pub-actions}
-[PubMed](https://pubmed.ncbi.nlm.nih.gov/42315267/)
-[DOI](https://doi.org/10.1136/bmjopen-2026-117953)
-:::
-:::
-::: {#recent-pub-42273305 .pub-item}
-<div class="item-title">Characteristics and Outcomes of Multisystemic Inflammation in Patients Clinically Diagnosed With Non-COVID-19-Related Fulminant Myocarditis</div>
-
-Fukushima T, Kawano H, Sato S, Kanaoka K, Onoue K, Saito Y, Motokawa T, Honda T, et al.
-
-<div class="pub-meta">Circ Rep. 2026. 8(6). 970-979.</div>
-
-::: {.pub-actions}
-[PubMed](https://pubmed.ncbi.nlm.nih.gov/42273305/)
-[DOI](https://doi.org/10.1253/circrep.CR-26-0068)
-:::
-:::
 :::
 
 ::: {.link-row}
-[Open PubMed Search](https://pubmed.ncbi.nlm.nih.gov/?term=%22Sato%2C%20Shuntaro%22%5BFull%20Author%20Name%5D)
+[Open PubMed Search](https://pubmed.ncbi.nlm.nih.gov/?term=%22Sato%2C+Shuntaro%22%5BFull+Author+Name%5D&sort=date)
 [Open researchmap](https://researchmap.jp/shuntarosato)
 :::
 

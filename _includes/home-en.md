@@ -9,7 +9,7 @@
 :::
 
 ::: {.profile-summary}
-I am a biostatistician working in clinical research. My work brings together epidemiologic methods, study design, and statistical analysis, with an emphasis on methods and measures that researchers can use and interpret.
+I use epidemiology and biostatistics to develop measures that make clinical research findings easier to interpret. Examples include estimand-based years of life lost (YLL) and weighted composite endpoints that combine outcomes according to their relative importance. I also help researchers design and analyze clinical trials and observational studies, teach biostatistics, and provide statistical consultation.
 :::
 
 [Explore my research](research.qmd){.arrow-link}

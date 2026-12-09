@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 
@@ -19,12 +20,22 @@ DEFAULT_QUERY = '"Sato, Shuntaro"[Full Author Name]'
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def fetch_json(endpoint: str, params: dict[str, str | int]) -> dict:
+def fetch(endpoint: str, params: dict[str, str | int]) -> bytes:
     query = urllib.parse.urlencode(params)
     url = f"{BASE}/{endpoint}?{query}"
     request = urllib.request.Request(url, headers={"User-Agent": "shuntaros.github.io quarto pubmed updater"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+        return response.read()
+
+
+def is_site_author(author: ET.Element) -> bool:
+    orcids = {node.text.rstrip("/").split("/")[-1] for node in author.findall("Identifier[@Source='ORCID']") if node.text}
+    if orcids:
+        return "0000-0002-6055-3649" in orcids
+    if (author.findtext("ForeName"), author.findtext("LastName")) != ("Shuntaro", "Sato"):
+        return False
+    return any("nagasaki university" in (node.text or "").lower()
+               for node in author.findall("AffiliationInfo/Affiliation"))
 
 
 def article_id(record: dict, idtype: str) -> str:
@@ -84,7 +95,7 @@ def main() -> int:
     parser.add_argument("--skip-render", action="store_true", help="Do not regenerate Quarto include files.")
     args = parser.parse_args()
 
-    search = fetch_json(
+    search = json.loads(fetch(
         "esearch.fcgi",
         {
             "db": "pubmed",
@@ -93,23 +104,38 @@ def main() -> int:
             "sort": "pub date",
             "term": args.query,
         },
-    )
+    ))
     ids = search.get("esearchresult", {}).get("idlist", [])
     if not ids:
         print("No PubMed records found.", file=sys.stderr)
         return 1
 
+    if args.query == DEFAULT_QUERY:
+        time.sleep(0.34)
+        articles = ET.fromstring(fetch("efetch.fcgi", {"db": "pubmed", "retmode": "xml", "id": ",".join(ids)}))
+        matching_ids = {
+            article.findtext("MedlineCitation/PMID") for article in articles.findall("PubmedArticle")
+            if any(is_site_author(a) for a in article.findall("MedlineCitation/Article/AuthorList/Author"))
+        }
+        ids = [pmid for pmid in ids if pmid in matching_ids]
+        if not ids:
+            print("No recent records could be matched to the site author.", file=sys.stderr)
+            return 1
+
     time.sleep(0.34)
-    summary = fetch_json(
+    summary = json.loads(fetch(
         "esummary.fcgi",
         {
             "db": "pubmed",
             "retmode": "json",
             "id": ",".join(ids),
         },
-    )
+    ))
     result = summary.get("result", {})
-    records = [normalize_record(result[pmid]) for pmid in result.get("uids", []) if pmid in result]
+    if any(result.get(pmid, {}).get("uid") != pmid or not result[pmid].get("title") for pmid in ids):
+        print("Incomplete PubMed summary response.", file=sys.stderr)
+        return 1
+    records = [normalize_record(result[pmid]) for pmid in ids]
 
     output = {
         "query": args.query,
